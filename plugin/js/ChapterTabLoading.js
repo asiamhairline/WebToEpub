@@ -37,8 +37,8 @@ class ChapterTabLoader {
         url,
         {
             delayMs = 1_000,
-            timeoutMs = 5_000,
-            makeTabActive = false,
+            timeoutMs = 8_000,
+            makeTabActive = true,
             customCaptureScript = {},
         } = {},
     ) {
