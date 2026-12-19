@@ -36,10 +36,10 @@ class ChapterTabLoader {
     async openChapterInTab(
         url,
         {
-            delayMs = 1_000,
-            timeoutMs = 5_000,
-            makeTabActive = true,
-            customCaptureScript = {},
+            delayMs, 1_000,
+            timeoutMs, 5_000,
+            makeTabActive, true,
+            customCaptureScript, {},
         } = {},
     ) {
         const notUrl = !(url instanceof URL);
@@ -69,6 +69,7 @@ customCaptureScript = {},
      * Used by the constructor to automatically assign the right browser adapter
      */
     createBrowserAdapter() {
-       return new ChromeTabLoaderAdapter();
-    }
+      return util.isFirefox()
+            ? new FirefoxTabLoaderAdapter()
+            : new ChromeTabLoaderAdapter();
 }
