@@ -37,7 +37,7 @@ class ChapterTabLoader {
         url,
         {
             delayMs = 1_000,
-            timeoutMs = 8_000,
+            timeoutMs = 5_000,
             makeTabActive = true,
             customCaptureScript = {},
         } = {},
@@ -57,10 +57,10 @@ class ChapterTabLoader {
         }
 
         const html = await this.browserAdapter.snapshot(url, {
-            delayMs,
-            timeoutMs,
-            makeTabActive,
-            customCaptureScript,
+delayMs = 1_000,
+timeoutMs = 60_000,
+makeTabActive = true,
+customCaptureScript = {},
         });
         return new DOMParser().parseFromString(html, "text/html");
     }
@@ -69,8 +69,6 @@ class ChapterTabLoader {
      * Used by the constructor to automatically assign the right browser adapter
      */
     createBrowserAdapter() {
-        return util.isFirefox()
-            ? new FirefoxTabLoaderAdapter()
-            : new ChromeTabLoaderAdapter();
+       return new ChromeTabLoaderAdapter();
     }
 }
